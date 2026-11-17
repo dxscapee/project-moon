@@ -409,11 +409,40 @@ SimulationResult imitation::simulate_rk4(const std::size_t max_steps)
 
 long double imitation::find_t_on()
 {
-    const std::size_t steps = 10000;    //допустимое количество итерация для поиска
-    long double left_t = 5.0L;          //левая граница поиска
-    long double right_t = 100.0L;       //правая граница поиска
+    long double left_t = 5.0L;      //левая граница
+    long double right_t = 100.0L;   //правая граница
 
-    // Проверяем границы поиска.
+    //ускорение торможения
+    const long double a = P_max / m - g;
+
+    //отсекаем случаи с невалидными данными
+    if (a <= 0.0L || dt <= 0.0L || m <= 0.0L)
+        return -1.0L;
+
+    //скорость к моменту включения двигателя
+    const long double V_on = V_0 - g * right_t;
+
+    //время торможения
+    long double time_stop = 0.0L;
+
+    if (V_on < 0.0L)
+        time_stop = -V_on / a;
+
+    //максимальное время моделирования с запасом
+    const long double max_sim_time = right_t + time_stop + 1.0L;
+
+    //расчёт количества шагов
+    const long double steps_value = std::ceil(max_sim_time / dt);
+
+    //отсекаем если значение невалидное (бесконечность или nan)
+    if (!std::isfinite(steps_value) || steps_value < 1.0L)
+        return -1.0L;
+
+    //явно приводим к size_t типу полученное количество шагов
+    const std::size_t steps = static_cast<std::size_t>(steps_value);
+
+
+    //проверяем границы поиска.
     set_t_on(left_t);
     const SimulationResult left_result = simulate_rk4(steps);
 
@@ -435,7 +464,11 @@ long double imitation::find_t_on()
        при помощи алгоритма бинарного поиска. Это позволит найти нужный результат за
        время O(logN), в отличии от обычного перебора с линейной O(n)
     */
-    for (int i = 0; i < 60; ++i) {
+
+    //добавили небольшую погрешность для ускорения обработки (при маленькой разнице границ цикл завершится досрочно)
+    const long double time_tolerance = 1e-9L; //очень малое число
+
+    for (int i = 0; i < 60 && (right_t - left_t) > time_tolerance; ++i) {
         const long double middle_t = (left_t + right_t) / 2.0L;
 
         set_t_on(middle_t);
