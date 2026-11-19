@@ -9,11 +9,11 @@ int main() {
 
     //ИНИЦИАЛИЗАЦИЯ
     //===================================================================
-    const long double myH_0 = 200.0L;  // начальная высота
+    const long double myH_0 = 10000.0L;  // начальная высота
     const long double myV_0 = 0.0L;     // начальная скорость
 
-    const long double my_m = 100.0L;    // масса аппарата
-    const long double myP_max = 300.0L; // максимальная тяга
+    const long double my_m = 10700.0L;    // масса аппарата
+    const long double myP_max = 50000.0L; // максимальная тяга
     const long double my_g = 1.62L;     // ускорение свободного падения
 
     const long double my_dt = 0.01L;    // шаг по времени
@@ -39,8 +39,23 @@ int main() {
         std::cout << "t_on not found\n";
         return 0;
     }
+
+    // Настройка МАКС. ЧИСЛА ШАГОВ
+    const long double a = myP_max / my_m - my_g;
+    const long double V_on = myV_0 - my_g * t_on;
+    const long double time_stop = (V_on < 0.0L) ? -V_on / a : 0.0L;
+    const long double simulation_time = t_on + time_stop + 1.0L;
+    const long double steps_value = std::ceil(simulation_time / my_dt);
+
+    if (!std::isfinite(steps_value) || steps_value < 1.0L) {
+        std::cout << "Invalid number of simulation steps\n";
+        return 0;
+    }
+    const std::size_t max_steps = static_cast<std::size_t>(steps_value);
+    std::size_t step = 0;
+
     std::cout << "Optimal t_on: " << t_on << " s\n";
-    const SimulationResult result = test.simulate_rk4(10000);
+    const SimulationResult result = test.simulate_rk4(max_steps);
     std::cout << "Simulation result: ";
     switch (result) {
         case SimulationResult::Good:
@@ -59,7 +74,6 @@ int main() {
     // Остановка, чтобы зафиксировать результат подбора t_on
     int stoper;
     std::cin >> stoper;
-
     //===================================================================
 
 
@@ -72,8 +86,7 @@ int main() {
     bool rk4_active = true;
     bool euler_active = true;
 
-    std::size_t step = 0;
-    const std::size_t max_steps = 100'000;
+    std::cout << std::fixed << std::setprecision(3);
 
     while ((rk4_active || euler_active) && step < max_steps) {
         std::cout << "t: " << IM1.get_t() << ';' << IM2.get_t();
