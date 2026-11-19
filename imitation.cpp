@@ -412,33 +412,29 @@ long double imitation::find_t_on()
     long double left_t = 5.0L;      //левая граница
     long double right_t = 100.0L;   //правая граница
 
-    //ускорение торможения
+    if (!std::isfinite(m) || !std::isfinite(P_max) ||
+    !std::isfinite(g) || !std::isfinite(dt) ||
+    m <= 0.0L || dt <= 0.0L || g <= 0.0L) {
+        return -1.0L;
+    }
+
+    //Динамический расчёт максимального количества шагов
     const long double a = P_max / m - g;
 
-    //отсекаем случаи с невалидными данными
     if (a <= 0.0L || dt <= 0.0L || m <= 0.0L)
         return -1.0L;
 
-    //скорость к моменту включения двигателя
     const long double V_on = V_0 - g * right_t;
-
-    //время торможения
     long double time_stop = 0.0L;
-
     if (V_on < 0.0L)
         time_stop = -V_on / a;
 
-    //максимальное время моделирования с запасом
     const long double max_sim_time = right_t + time_stop + 1.0L;
-
-    //расчёт количества шагов
     const long double steps_value = std::ceil(max_sim_time / dt);
 
-    //отсекаем если значение невалидное (бесконечность или nan)
     if (!std::isfinite(steps_value) || steps_value < 1.0L)
         return -1.0L;
 
-    //явно приводим к size_t типу полученное количество шагов
     const std::size_t steps = static_cast<std::size_t>(steps_value);
 
 
@@ -497,6 +493,13 @@ long double imitation::find_t_on()
             return -1.0L;
         }
     }
+
+    // Проверка случае, когда вышли из цикла из-за небольшой разницы
+    const long double result_t = (left_t + right_t) / 2.0L;
+    set_t_on(result_t);
+
+    if (simulate_rk4(steps) == SimulationResult::Good)
+        return result_t;
 
     return -1.0L;
 }
