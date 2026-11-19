@@ -97,19 +97,15 @@ int main() {
         // Шаг для моделирования методом РК4
         if (rk4_active) {
             IM1.RK4();
-
-            if (IM1.get_H() <= 0.0L) {
+            if (IM1.is_finished())
                 rk4_active = false;
-            }
         }
 
         // Шаг для моделирования методом Эйлера
         if (euler_active) {
             IM2.euler_step();
-
-            if (IM2.get_H() <= 0.0L) {
+            if (IM2.is_finished())
                 euler_active = false;
-            }
         }
 
         ++step;

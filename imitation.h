@@ -70,6 +70,9 @@ public:
     //поиск нужного t_вкл (t_on)
     long double find_t_on();
 
+    //завершение моделирования
+    bool is_finished() const;
+
 };
 
 

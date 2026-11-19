@@ -266,6 +266,10 @@ long double imitation::get_H_exact(const long double t) const{
 void imitation::set_t_on(long double my_t_on) {
     t_on = my_t_on;
 }
+
+bool imitation::is_finished() const {
+    return finished;
+}
 //====================================================================
 
 
