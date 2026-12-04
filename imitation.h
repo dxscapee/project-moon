@@ -24,13 +24,15 @@ private:
     long double V_0;    //скорость в нач. время
     long double V_curr; //скорость в конкретное время
 
-    long double m; //масса (не учитываем вес топлива)
-    long double g; //ускорение свободного падения (УСП)
-    long double P_max; //тяга двигателя
+    long double m_0;    //начальная масса
+    long double m_curr; //текущая масса
+    long double f;      //расход топлива
+    long double g;      //ускорение свободного падения (УСП)
+    long double P_max;  //тяга двигателя
 
-    long double t_on; //время, при котором включается двигателя
+    long double t_on;   //время, при котором включается двигателя
     long double t_curr; //время в конкретный момент
-    long double dt; //шаг по времени (dt)
+    long double dt;     //шаг по времени (dt)
 
     bool finished = false; //флаг, разрешающий моделирование
 
@@ -38,11 +40,12 @@ private:
 public:
     //params init
     imitation(const long double myH_0,const long double myV_0,
-        const long double my_m, const long double myP_max, const long double my_g,
+        const long double my_m, const long double my_f, const long double myP_max, const long double my_g,
         const long double my_dt) :
     H_0(myH_0), H_curr(myH_0),
     V_0(myV_0), V_curr(myV_0),
-    m(my_m), g(my_g), P_max(myP_max),
+    m_0(my_m), m_curr(my_m), f(my_f),
+    g(my_g), P_max(myP_max),
     t_on(0.0L), t_curr(0.0L), dt(my_dt){}
 
     //численные методы: Эйлер и Рунге-Кутта 4 порядка
