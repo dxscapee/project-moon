@@ -448,6 +448,10 @@ long double imitation::get_H_exact(const long double t) const
     return H_on + V_on * tau + P_max_integ - g * tau * tau / 2.0L;
 }
 
+long double imitation::get_m_curr() const {
+    return m_curr;
+}
+
 void imitation::set_t_on(long double my_t_on) {
     t_on = my_t_on;
 }

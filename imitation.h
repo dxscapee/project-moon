@@ -62,6 +62,7 @@ public:
     long double get_H_exact(const long double t) const;
     long double get_t_on() const;
     long double get_a() const;
+    long double get_m_curr() const;
 
     void set_t_on(long double my_t_on);
     //===========================================
