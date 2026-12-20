@@ -13,7 +13,7 @@ int main() {
     const long double myV_0 = 0.0L;        // Начальная скорость
 
     const long double my_m = 10700.0L;     // Начальная масса аппарата
-    const long double my_f = 5.0L;         // Расход топлива
+    const long double my_f = 500.0L;         // Расход топлива кг/с
     const long double myP_max = 50000.0L;  // Максимальная тяга
     const long double my_g = 1.62L;        // Ускорение свободного падения
 
@@ -110,7 +110,8 @@ int main() {
         std::cout << "t: " << IM1.get_t() << ';' << IM2.get_t();
         std::cout << " | H: " << IM1.get_H() << ';' << IM2.get_H();
         std::cout << " | V: " << IM1.get_V() << ';' << IM2.get_V();
-        std::cout << " | a: " << IM1.get_a() << ';' << IM2.get_a() << std::endl;
+        std::cout << " | a: " << IM1.get_a() << ';' << IM2.get_a();
+        std::cout << " | m: " << IM1.get_m_curr() << ';' << IM2.get_m_curr() << std::endl;
 
         // Шаг для моделирования методом RK4
         if (rk4_active) {
@@ -164,6 +165,7 @@ int main() {
         std::cout << "Cannot calculate exact height\n";
     }
     std::cout << std::fixed << std::setprecision(3);
+    std::cout << "Final Mass:" << IM1.get_m_curr() << " kg\n";
     std::cout << "Final Speed: " << IM1.get_V() << " m/s\n";
 
 
@@ -179,6 +181,7 @@ int main() {
         std::cout << "Cannot calculate exact height\n";
     }
     std::cout << std::fixed << std::setprecision(3);
+    std::cout << "Final Mass:" << IM2.get_m_curr() << " kg\n";
     std::cout << "Final Speed: " << IM2.get_V() << " m/s\n";
 
     //===================================================================
