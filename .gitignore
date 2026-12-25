@@ -9,6 +9,10 @@ out/
 # Локальные настройки CLion
 .idea/
 
+# QT Creator
+.qtcreator/
+*.user
+
 # Скомпилированные исполняемые файлы
 *.exe
 *.obj
