@@ -28,14 +28,34 @@ else()
     string(APPEND CMAKE_CXX_FLAGS_RELEASE " -O3")
 endif()
 
+# Qt
+find_package(Qt6 6.11 REQUIRED COMPONENTS Widgets)
+
+qt_standard_project_setup()
+
 # Исполняемый файл
-add_executable(app
+qt_add_executable(app
     src/main.cpp
-    src/simulation/imitation.cpp
+
     src/simulation/imitation.h
+    src/simulation/imitation.cpp
+
+    src/ui/mainwindow.h
+    src/ui/mainwindow.cpp
+    src/ui/mainwindow.ui
 )
 
-# Путь к заголовочным файлам модели
 target_include_directories(app PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/simulation
+    src/simulation
+    src/ui
 )
+
+target_link_libraries(app PRIVATE
+    Qt6::Widgets
+)
+
+if(WIN32)
+    set_target_properties(app PROPERTIES
+        WIN32_EXECUTABLE TRUE
+    )
+endif()
