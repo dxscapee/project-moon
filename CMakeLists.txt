@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.20)
 
 project(project_moon LANGUAGES CXX)
@@ -37,9 +36,15 @@ qt_standard_project_setup()
 qt_add_executable(app
     src/main.cpp
 
+    # Simulation
     src/simulation/imitation.h
     src/simulation/imitation.cpp
 
+    # Controller
+    src/controller/controller.h
+    src/controller/controller.cpp
+
+    # UI
     src/ui/mainwindow.h
     src/ui/mainwindow.cpp
     src/ui/mainwindow.ui
@@ -47,12 +52,16 @@ qt_add_executable(app
 
 target_include_directories(app PRIVATE
     src/simulation
+    src/controller
     src/ui
 )
 
 target_link_libraries(app PRIVATE
     Qt6::Widgets
 )
+
+# Копирование конфигураций в папку сборки
+file(COPY configs DESTINATION ${CMAKE_BINARY_DIR})
 
 if(WIN32)
     set_target_properties(app PROPERTIES
