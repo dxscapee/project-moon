@@ -96,6 +96,14 @@ bool controller::saveConfig(const long double H_0, const long double V_0,
     file.write(QJsonDocument(config).toJson(QJsonDocument::Indented));
     file.close();
 
+    this->H_0 = H_0;
+    this->V_0 = V_0;
+    this->m_0 = m_0;
+    this->f = f;
+    this->g = g;
+    this->P_max = P_max;
+    this->dt = dt;
+
     qDebug() << "Configuration saved";
 
     return true;

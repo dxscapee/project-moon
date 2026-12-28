@@ -80,7 +80,7 @@
                    </size>
                   </property>
                   <property name="text">
-                   <string>open</string>
+                   <string>вставка</string>
                   </property>
                  </widget>
                 </item>
@@ -275,6 +275,12 @@
                <layout class="QVBoxLayout" name="verticalLayout_4">
                 <item>
                  <widget class="QPushButton" name="input_buttons_pb">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>40</height>
+                   </size>
+                  </property>
                   <property name="maximumSize">
                    <size>
                     <width>500</width>
@@ -282,7 +288,7 @@
                    </size>
                   </property>
                   <property name="text">
-                   <string>save</string>
+                   <string>сохранить</string>
                   </property>
                  </widget>
                 </item>
@@ -293,7 +299,72 @@
            </widget>
           </item>
           <item>
-           <widget class="QWidget" name="launch" native="true"/>
+           <widget class="QWidget" name="launch" native="true">
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>150</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_5">
+             <item>
+              <widget class="QPushButton" name="launch_start_pb">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>60</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>запуск</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="launch_hl">
+               <item>
+                <widget class="QPushButton" name="launch_hl_stop">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string>остановить</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="launch_hl_reset">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string>перезапуск</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="verticalSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
           </item>
           <item>
            <widget class="QWidget" name="predict" native="true"/>

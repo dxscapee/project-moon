@@ -63,8 +63,3 @@ target_link_libraries(app PRIVATE
 # Копирование конфигураций в папку сборки
 file(COPY configs DESTINATION ${CMAKE_BINARY_DIR})
 
-if(WIN32)
-    set_target_properties(app PROPERTIES
-        WIN32_EXECUTABLE TRUE
-    )
-endif()
